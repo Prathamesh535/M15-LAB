@@ -1,17 +1,70 @@
 import EmployeeFilter from './EmployeeFilter.jsx';
 import EmployeeAdd from './EmployeeAdd.jsx';
 
-function EmployeeRow(props) {
-  const employee = props.employee;
+class EmployeeRow extends React.Component {
+  constructor(props) {
+    super(props);
 
-  return (
-    <tr>
-      <td>{employee.name}</td>
-      <td>{employee.extension}</td>
-      <td>{employee.email}</td>
-      <td>{employee.title}</td>
-    </tr>
-  );
+    this.state = {
+      modalVisible: false,
+    };
+
+    this.toggleModal = this.toggleModal.bind(this);
+  }
+
+  toggleModal() {
+    this.setState({
+      modalVisible: !this.state.modalVisible,
+    });
+  }
+
+  render() {
+    const employee = this.props.employee;
+
+    return (
+      <tr>
+        <td>{employee.firstName}</td>
+        <td>{employee.lastName}</td>
+        <td>{employee.extension}</td>
+        <td>{employee.email}</td>
+        <td>{employee.title}</td>
+        <td>{employee.dateHired}</td>
+        <td>{employee.currentlyEmployed ? 'Yes' : 'No'}</td>
+
+        <td>
+          <Button variant="danger" onClick={this.toggleModal}>
+            X
+          </Button>
+
+          <Modal show={this.state.modalVisible} onHide={this.toggleModal}>
+            <Modal.Header closeButton>
+              <Modal.Title>Delete Employee?</Modal.Title>
+            </Modal.Header>
+
+            <Modal.Body>
+              Are you sure you want to delete this employee?
+            </Modal.Body>
+
+            <Modal.Footer>
+              <Button variant="danger" onClick={this.toggleModal}>
+                Cancel
+              </Button>
+
+              <Button
+                variant="success"
+                onClick={() => {
+                  this.toggleModal();
+                  this.props.deleteEmployee(employee.id);
+                }}
+              >
+                Yes
+              </Button>
+            </Modal.Footer>
+          </Modal>
+        </td>
+      </tr>
+    );
+  }
 }
 
 function EmployeeTable(props) {
